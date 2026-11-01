@@ -40,5 +40,14 @@ using Microsoft.Playwright;
     {
     await Page.GetByRole(AriaRole.Button, new() { Name = "Submit" }).ClickAsync();
     }
+    public async Task VerifyPageTitle(string expectedTitle)
+    {
+    await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+    var actualTitle = await Page.TitleAsync();
+    if (actualTitle != expectedTitle)
+    {
+        throw new InvalidOperationException($"Expected title '{expectedTitle}' but found '{actualTitle}'");
+    }
+    }
 
     }

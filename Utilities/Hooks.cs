@@ -8,12 +8,14 @@ public class Hooks
     [BeforeScenario]
     public async Task BeforeScenario()
     {
+        Console.WriteLine($"Execution Started: {DateTime.Now}");
         await DriverFactory.InitializeBrowser();
     }
 
     [AfterScenario]
     public async Task AfterScenario()
     {
+        Console.WriteLine($"Execution Ended: {DateTime.Now}");
         await DriverFactory.CloseBrowser();
     }
-}   
+}

@@ -1,6 +1,8 @@
-# Add new customer
+tags: bank, smoke
 
-## Valid Login
+# Login Test
+
+## Login with valid bank credentials
 
 * Open Guru99 Bank application
 * Login with username "mngr668610" and password "zAhUnEp"

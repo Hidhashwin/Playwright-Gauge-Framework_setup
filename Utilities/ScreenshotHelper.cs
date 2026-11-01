@@ -29,4 +29,4 @@ public static class ScreenshotHelper
 
         return filePath;
     }
-}   
+}

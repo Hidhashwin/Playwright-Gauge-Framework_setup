@@ -1,6 +1,7 @@
 using Gauge.CSharp.Lib.Attribute;
 using PlaywrightGaugeFramework.Pages;
 using PlaywrightGaugeFramework.Utilities;
+using PlaywrightGaugeFramework.Drivers;
 
 namespace PlaywrightGaugeFramework.StepImplementation;
 
@@ -53,4 +54,11 @@ public class AddCustomerStepsTelecom
     {
     await _addCustomerPage_Telecom.ClickSubmitButton();
     }
+    [Step("When the user verifies the title of the page is <expectedTitle>")]
+    public async Task VerifyPageTitle(string expectedTitle)
+    {
+    await _addCustomerPage_Telecom.VerifyPageTitle(expectedTitle);
+    //await expect(page.locator('h1')).toContainText(expectedTitle);
+    }
+   
 }
