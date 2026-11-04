@@ -10,7 +10,14 @@ public class BasePage
 
     public async Task NavigateToApplication(string applicationName)
     {
+        Console.WriteLine($"Application Name: {applicationName}");
+
         var url = ConfigManager.GetBaseUrl(applicationName);
+
+        Console.WriteLine($"URL: {url}");
+
+        Console.WriteLine($"Page Null: {Page == null}");
+
         await Page.GotoAsync(url);
     }
 }
