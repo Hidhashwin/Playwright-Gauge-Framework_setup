@@ -1,0 +1,30 @@
+name: Playwright CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-tests:
+
+    runs-on: windows-latest
+
+    steps:
+
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Install Browsers
+      run: npx playwright install
+
+    - name: Execute Tests
+      run: npx gauge run specs
