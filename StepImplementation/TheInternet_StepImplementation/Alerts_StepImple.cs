@@ -15,6 +15,21 @@ public class AlertsStepsTheInternet
     {
         await alertsPage.ClickAlertsLink();
     }
+    [Step("When the user clicks on the Click for JS Alert button")]
+    public async Task ClickForJSAlert()
+    {
+        await alertsPage.ClickForJSAlert();
+    }
+    [Step("When the user clicks on the Click for JS Confirm button")]
+    public async Task ClickForJSConfirm()
+    {
+        await alertsPage.ClickForJSConfirm();
+    }
+    [Step("When the user clicks on the Click for JS Prompt button")]
+    public async Task ClickForJSPrompt()
+    {
+        await alertsPage.ClickForJSPrompt();
+    }
 
 
 }

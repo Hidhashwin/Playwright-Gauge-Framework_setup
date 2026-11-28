@@ -6,7 +6,8 @@ tags: TheInternet, regression
 
 * Open The Internet application
 * When the user clicks on the Alerts link
-//* Then the user verifies the alert is displayed with the message "I am a JS Alert"
-//* Then the user enters username "admin" and password "admin" in the alert
-//* Then the user clicks enter in the alert
+* When the user clicks on the Click for JS Alert button
 * Pause execution for "5" seconds
+* When the user clicks on the Click for JS Confirm button   
+* Pause execution for "5" seconds 
+* When the user clicks on the Click for JS Prompt button
