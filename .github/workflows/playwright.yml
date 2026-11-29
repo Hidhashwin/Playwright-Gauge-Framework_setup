@@ -57,3 +57,63 @@ jobs:
         shell: powershell
         run: |
           & "C:\Program Files\Gauge\bin\gauge.exe" run specs
+
+name: Playwright CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-tests:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Gauge
+        run: choco install gauge -y
+
+      - name: Add Gauge To PATH
+        shell: powershell
+        run: |
+          echo "C:\Program Files\Gauge\bin" >> $env:GITHUB_PATH
+
+      - name: Install Gauge Dotnet Plugin
+        shell: powershell
+        run: |
+          & "C:\Program Files\Gauge\bin\gauge.exe" install dotnet
+
+      - name: Restore NuGet Packages
+        run: dotnet restore
+
+      - name: Build Project
+        run: dotnet build --configuration Debug
+
+      - name: Locate Playwright Script
+        shell: powershell
+        run: |
+          Get-ChildItem -Path . -Recurse -Filter playwright.ps1
+
+      - name: Install Playwright Browsers
+        shell: powershell
+        run: |
+          $playwright = Get-ChildItem -Path . -Recurse -Filter playwright.ps1 | Select-Object -First 1
+          & $playwright.FullName install
+
+      - name: Execute Tests
+        shell: powershell
+        run: |
+          & "C:\Program Files\Gauge\bin\gauge.exe" run specs
