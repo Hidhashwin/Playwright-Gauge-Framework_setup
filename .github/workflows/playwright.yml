@@ -1,12 +1,12 @@
 name: Playwright CI
 
 on:
- push:
+  push:
     branches:
       - main
 
 jobs:
- run-tests:
+  run-tests:
     runs-on: windows-latest
 
     steps:
@@ -27,17 +27,26 @@ jobs:
         run: choco install gauge -y
 
       - name: Add Gauge to PATH
-        run: echo "C:\Program Files\Gauge\bin" >> $env:GITHUB_PATH
         shell: powershell
+        run: |
+          echo "C:\Program Files\Gauge\bin" >> $env:GITHUB_PATH
 
       - name: Install Gauge Dotnet Plugin
-        run: gauge install dotnet
+        shell: powershell
+        run: |
+          & "C:\Program Files\Gauge\bin\gauge.exe" install dotnet
 
       - name: Restore NuGet Packages
         run: dotnet restore
 
+      - name: Build Project
+        run: dotnet build --configuration Debug
+
       - name: Install Playwright Browsers
-        run: pwsh bin/Debug/net8.0/playwright.ps1 install
+        run: pwsh playwright.ps1 install
+        working-directory: bin/Debug/net8.0
 
       - name: Execute Tests
-        run: gauge run specs
+        shell: powershell
+        run: |
+          & "C:\Program Files\Gauge\bin\gauge.exe" run specs
