@@ -1,30 +1,39 @@
 name: Playwright CI
 
 on:
-  push:
+ push:
     branches:
       - main
 
 jobs:
-  run-tests:
-
+ run-tests:
     runs-on: windows-latest
 
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Checkout Code
-      uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-    - name: Setup Node
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-    - name: Install Dependencies
-      run: npm install
+      - name: Install Gauge
+        run: choco install gauge -y
 
-    - name: Install Browsers
-      run: npx playwright install
-      
-    - name: Execute Tests
-      run: gauge run specs
+      - name: Install Gauge Dotnet Plugin
+        run: gauge install dotnet
+
+      - name: Restore NuGet Packages
+        run: dotnet restore
+
+      - name: Install Playwright Browsers
+        run: pwsh bin/Debug/net8.0/playwright.ps1 install
+
+      - name: Execute Tests
+        run: gauge run specs
