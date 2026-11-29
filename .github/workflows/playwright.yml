@@ -26,6 +26,10 @@ jobs:
       - name: Install Gauge
         run: choco install gauge -y
 
+      - name: Add Gauge to PATH
+        run: echo "C:\Program Files\Gauge\bin" >> $env:GITHUB_PATH
+        shell: powershell
+
       - name: Install Gauge Dotnet Plugin
         run: gauge install dotnet
 
