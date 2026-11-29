@@ -25,6 +25,6 @@ jobs:
 
     - name: Install Browsers
       run: npx playwright install
-
+      
     - name: Execute Tests
-      run: npx gauge run specs
+      run: gauge run specs
