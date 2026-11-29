@@ -26,7 +26,7 @@ jobs:
       - name: Install Gauge
         run: choco install gauge -y
 
-      - name: Add Gauge to PATH
+      - name: Add Gauge To PATH
         shell: powershell
         run: |
           echo "C:\Program Files\Gauge\bin" >> $env:GITHUB_PATH
@@ -42,9 +42,16 @@ jobs:
       - name: Build Project
         run: dotnet build --configuration Debug
 
+      - name: Locate Playwright Script
+        shell: powershell
+        run: |
+          Get-ChildItem -Path . -Recurse -Filter playwright.ps1
+
       - name: Install Playwright Browsers
-        run: pwsh playwright.ps1 install
-        working-directory: bin/Debug/net8.0
+        shell: powershell
+        run: |
+          $playwright = Get-ChildItem -Path . -Recurse -Filter playwright.ps1 | Select-Object -First 1
+          & $playwright.FullName install
 
       - name: Execute Tests
         shell: powershell
