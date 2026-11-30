@@ -5,7 +5,7 @@ tags: bank, smoke
 ## Login with valid bank credentials
 
 * Open Guru99 Bank application
-* Login with username "mngr668610" and password "zAhUnEp"
+* Login with username "mngr670266" and password "pazYtuz"
 * Then user clicks new customer option
 * Then the user enters customer name as "Dhashwin"
 * Then the user selects gender as "female"
