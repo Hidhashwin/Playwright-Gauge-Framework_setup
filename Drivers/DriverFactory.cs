@@ -7,10 +7,10 @@ namespace PlaywrightGaugeFramework.Drivers;
 
 public static class DriverFactory
 {
-    public static IPlaywright Playwright { get; private set; }
-    public static IBrowser Browser { get; private set; }
-    public static IBrowserContext Context { get; private set; }
-    public static IPage Page { get; private set; }
+    public static IPlaywright Playwright { get; private set; } = null!;
+    public static IBrowser Browser { get; private set; } = null!;
+    public static IBrowserContext Context { get; private set; } = null!;
+    public static IPage Page { get; private set; } = null!;
 
     public static async Task InitializeBrowser()
     {
@@ -62,12 +62,14 @@ public static class DriverFactory
         }
 
         Context = await Browser.NewContextAsync();
+
         await Context.Tracing.StartAsync(new()
-      {
-       Screenshots = true,
-       Snapshots = true,
-       Sources = true
-      });
+        {
+            Screenshots = true,
+            Snapshots = true,
+            Sources = true
+        });
+
         Page = await Context.NewPageAsync();
 
         Page.SetDefaultTimeout(ConfigManager.Timeout);

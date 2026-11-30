@@ -6,7 +6,9 @@ namespace PlaywrightGaugeFramework.Pages;
 
 public class BasePage
 {
-    protected IPage Page => DriverFactory.Page;
+
+    //protected IPage Page => DriverFactory.Page;
+    protected IPage Page => DriverFactory.Page!;
 
     public async Task NavigateToApplication(string applicationName)
     {
@@ -18,6 +20,7 @@ public class BasePage
 
         Console.WriteLine($"Page Null: {Page == null}");
 
-        await Page.GotoAsync(url);
+        //await Page.GotoAsync(url);
+        await Page.GotoAsync(url!);
     }
 }
