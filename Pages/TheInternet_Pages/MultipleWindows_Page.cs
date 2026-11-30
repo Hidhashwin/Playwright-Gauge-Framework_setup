@@ -1,36 +1,47 @@
-
 using System.Linq;
+using Microsoft.Playwright;
 using PlaywrightGaugeFramework.Utilities;
-using System.Globalization;
-using Microsoft.Playwright; 
 
 namespace PlaywrightGaugeFramework.Pages;
 
 public class MultipleWindowsPage : BasePage
 {
- public async Task ClickMultipleWindowsLink()
+    private IPage? ChildPage;
+
+    public async Task ClickMultipleWindowsLink()
     {
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Multiple Windows" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Link,
+            new() { Name = "Multiple Windows" }).ClickAsync();
     }
 
- public async Task ClickClickHereLink()
+    public async Task ClickClickHereLink()
     {
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Click Here" }).ClickAsync();
+        ChildPage = await Page.RunAndWaitForPopupAsync(async () =>
+        {
+            await Page.GetByRole(AriaRole.Link,
+                new() { Name = "Click Here" }).ClickAsync();
+        });
+
+        await ChildPage.WaitForLoadStateAsync();
+
+        Console.WriteLine($"Child URL : {ChildPage.Url}");
     }
- public async Task VerifyNewWindowText()
+
+    public async Task VerifyNewWindowText()
     {
-    var pages = Page.Context.Pages;
-
-    var childPage = pages.Last();
-
-    await Assertions.Expect(
-        childPage.GetByRole(AriaRole.Heading, new() { Name = "New Window" })
-    ).ToBeVisibleAsync();
+        await Assertions.Expect(
+            ChildPage!.GetByRole(
+                AriaRole.Heading,
+                new() { Name = "New Window" }))
+            .ToBeVisibleAsync();
     }
- public async Task AssertNewWindowText(string newWindowTitle)
-    {
-    var childPage = Page.Context.Pages.Last();
 
-    await Assertions.Expect(childPage.GetByRole(AriaRole.Heading)).ToHaveTextAsync(newWindowTitle);
+    public async Task AssertNewWindowText(string expectedText)
+    {
+        Console.WriteLine($"Child URL : {ChildPage!.Url}");
+
+        await Assertions.Expect(
+            ChildPage.GetByRole(AriaRole.Heading))
+            .ToHaveTextAsync(expectedText);
     }
 }

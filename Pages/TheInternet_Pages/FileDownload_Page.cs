@@ -11,27 +11,27 @@ public class FileDownloadPage : BasePage
     }
 
     public async Task<bool> ClickFileDownloadFile()
+{
+    string downloadFolder = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+        "Downloads");
+
+    Directory.CreateDirectory(downloadFolder);
+
+    var download = await Page.RunAndWaitForDownloadAsync(async () =>
     {
-        string downloadFolder = Path.Combine(
-            Directory.GetCurrentDirectory(),
-            "Downloads");
+        await Page.GetByText("1Mb.dat").ClickAsync();
+    });
 
-        Directory.CreateDirectory(downloadFolder);
+    string filePath = Path.Combine(
+        downloadFolder,
+        download.SuggestedFilename);
 
-        var download = await Page.RunAndWaitForDownloadAsync(async () =>
-        {
-            await Page.Locator("a").First.ClickAsync();
-        });
+    await download.SaveAsAsync(filePath);
 
-        string filePath = Path.Combine(
-            downloadFolder,
-            download.SuggestedFilename);
+    Console.WriteLine($"Downloaded File: {filePath}");
 
-        await download.SaveAsAsync(filePath);
-
-        Console.WriteLine($"Downloaded File: {filePath}");
-
-        return File.Exists(filePath) &&
-               new FileInfo(filePath).Length > 0;
-    }
+    return File.Exists(filePath)
+           && new FileInfo(filePath).Length > 0;
+}
 }
